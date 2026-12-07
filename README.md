@@ -24,7 +24,6 @@ repo sync -c
 source build/envsetup.sh && breakfast lavender
 ```
 
-Proprietary repos (`proprietary_vendor_*`) are private; syncing them needs access.
 
 ## Rules
 
