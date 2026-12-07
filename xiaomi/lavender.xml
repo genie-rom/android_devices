@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Redmi Note 7 (lavender, sdm660, arm64) on Android 17, from crDroid's sources:
+    the set crDroid ships officially (crDroid 13.x), proven to boot on this phone.
+    Proprietary files are extracted from crDroid's official zip with crDroid's own
+    extract-files.py (see DESIGN.md "Devices"). hardware/qcom-caf/sdm660/{audio,
+    display,media}, hardware/qcom-caf/common, device/qcom/sepolicy-legacy-um and
+    vendor/qcom/opensource/vibrator come from Lineage's own manifest.
+
+    Pinned to exact commits (upstream= names the branch they track).
+    Lunch target: lineage_lavender-cp2a-userdebug.
+
+    Earlier we used LavenderLabz's set (sdm660-common folded into the device
+    tree); it bootlooped on a real phone (2026-12-04), so it was dropped.
+  -->
+  <remote name="crdroid" fetch="https://github.com/crdroidandroid" />
+
+  <project path="device/xiaomi/lavender" name="android_device_xiaomi_lavender"
+           remote="crdroid" revision="56a363acb3968cea30f01a7f2eaa865b8851dbf3" upstream="17.0" />
+  <project path="device/xiaomi/sdm660-common" name="android_device_xiaomi_sdm660-common"
+           remote="crdroid" revision="f56d4f9bdedd5322ce2c6560925a60be1cda241a" upstream="17.0" />
+  <project path="kernel/xiaomi/sdm660" name="android_kernel_xiaomi_sdm660"
+           remote="crdroid" revision="b684c466c3c52020f2389f5c2b96c07973b38b34" upstream="17.0" />
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi"
+           remote="crdroid" revision="88ddc61d3e59c6734d24cad292d6da90b072e826" upstream="17.0" />
+  <project path="hardware/qcom-caf/sdm660/camera" name="pix106/android_hardware_qcom-caf_camera"
+           remote="github" revision="64fd1ba8e97d371670b12bb079ed7b43a4169fa2"
+           upstream="sdm660-4.19-12.2.1.r1-sdm660-commonized" />
+
+  <!-- Proprietary files extracted from crDroid's official zip (crDroid 13.1,
+       crDroidAndroid-17.0-20261110-lavender-v13.1.zip, SHA-256 faf36101...e1d50e6),
+       every pinned file matched before blob fixups. -->
+  <project path="vendor/xiaomi/lavender" name="proprietary_vendor_xiaomi_lavender"
+           remote="genie" revision="7bb28604264b7d6d6f890a8c0446efe29fea94df" upstream="genie-24.0" />
+  <project path="vendor/xiaomi/sdm660-common" name="proprietary_vendor_xiaomi_sdm660-common"
+           remote="genie" revision="54bce7f2e57e893f92279e043394c5bc6bbe832a" upstream="genie-24.0" />
+</manifest>
