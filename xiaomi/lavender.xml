@@ -28,6 +28,17 @@
            remote="github" revision="64fd1ba8e97d371670b12bb079ed7b43a4169fa2"
            upstream="sdm660-4.19-12.2.1.r1-sdm660-commonized" />
 
+  <!-- system/core with AOSP 70daa285 reverted: lavender's 4.19 kernel has no
+       cgroup v2 freezer (added in Linux 5.2), and stock init fails cgroup setup
+       in early-init (reboots to the bootloader, bootstrap-apexd-failed). The
+       revert makes a missing controller a warning again. Only devices with a
+       pre-5.2 kernel need it, so it lives here and not in genie-rom/android. If
+       a second such device arrives, move this into its own shared file (repo
+       fails when two local manifests list the same project). -->
+  <remove-project name="LineageOS/android_system_core" />
+  <project path="system/core" name="android_system_core" remote="genie" groups="pdk"
+           revision="18adfaba2f87190e4628aa0d5d0129cc107f0001" upstream="genie-24.0" />
+
   <!-- Proprietary files extracted from crDroid's official zip (crDroid 13.1,
        crDroidAndroid-17.0-20261110-lavender-v13.1.zip, SHA-256 faf36101...e1d50e6),
        every pinned file matched before blob fixups. -->
