@@ -32,3 +32,8 @@ source build/envsetup.sh && breakfast lavender
 - When a second device shares a common tree or kernel, move those projects into
   their own file (for example `xiaomi/sdm660-common.xml`): repo fails if two
   local manifests list the same project.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). The manifests only point at other
+projects; each keeps its own license.
